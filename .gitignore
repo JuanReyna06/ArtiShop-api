@@ -1,0 +1,24 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Base de datos local
+*.sqlite
+*.sqlite3
+backend-api/Data/
+
+# Build
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Metadata del sistema operativo
+.DS_Store
+Thumbs.db

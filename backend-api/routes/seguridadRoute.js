@@ -1,19 +1,30 @@
 import express from "express";
-import {authenticateJWT, generateToken} from "../auth.js";
+import bcrypt from "bcrypt";
+import { generateToken } from "../auth.js";
 import Usuario from "../models/usuariosModel.js";
 
 const router = express.Router();
-// post para generar un token
 
 router.post("/login", async (req, res) => {
     const { Nombre, Clave } = req.body;
 
-    try {
-        const user = await Usuario.findOne({
-            where: { Nombre: Nombre, Clave: Clave }
-        });
+    if (!Nombre || !Clave) {
+        return res.status(400).json({ message: "Faltan el usuario o la clave" });
+    }
 
+    try {
+        // Se busca SOLO por nombre: la clave nunca viaja a la consulta SQL
+        const user = await Usuario.findOne({ where: { Nombre } });
+
+        // Mismo mensaje para usuario inexistente y clave incorrecta,
+        // para no revelar qué usuarios existen
         if (!user) {
+            return res.status(401).json({ message: "Usuario o clave incorrecta" });
+        }
+
+        const claveValida = await bcrypt.compare(Clave, user.Clave);
+
+        if (!claveValida) {
             return res.status(401).json({ message: "Usuario o clave incorrecta" });
         }
 

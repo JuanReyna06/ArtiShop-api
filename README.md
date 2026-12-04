@@ -34,7 +34,7 @@ Incluye autenticación con **JWT** y despliegue completo en **Render**.
 
 ### 1. Clonar el repositorio
 ```bash
-git clone https://github.com/TU_USUARIO/ArtiShop-api.git
+git clone https://github.com/JuanReyna06/ArtiShop-api.git
 cd ArtiShop-api
 
 #configuracion backend
